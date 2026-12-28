@@ -49,13 +49,15 @@ _Information available only for possible references. I do not recommend followin
 | DGPU | ✅ | With some DeviceProperties |
 | USB | ✅ | All ports working with **[GUX-RyzenXHCIFix](https://github.com/RattletraPM/GUX-RyzenXHCIFix "GUX-RyzenXHCIFix")** / [USBMap](https://github.com/corpnewt/USBMap "USBMap")|
 | Keyboard | ✅ | Voodoops2controller Kext + [Karabiner-Elements app](https://karabiner-elements.pqrs.org/ "Karabiner-Elements app") for mapping |
-| Audio/Mic | ✅ | AppleALC kext working with layout-id 13 |
+| Audio/Mic | ✅ | AppleALC kext working with layout-id 13. Sequoia needs AppleALC 1.9.3 or newer on AMD |
 | Trackpad | ✅ | VoodooI2C |
 | Ethernet | ✅ | RealtekRTL8111 Kext |
 | Intel WIFI | ✅ | ForbiddenItlwm Kext on Sequoia, AirportItlwm Kext on Sonoma |
 | dGPU | ⚠️ | GeForce RTX 3050 with the [NullMoth driver](https://github.com/nullmoth/nvidia-macos-driver) (macOS 15.5+, installed separately). The external display can be laggy |
 | USB-C display out | ✅ | Runs on the dGPU, so it needs the NullMoth driver. Connect the display before booting |
 | Brightness keys | ✅ | Fn keys work through SSDT-BRKEY. The macOS slider does not work |
+| Volume keys | ✅ | Fn keys work through VoodooPS2Controller |
+| PrtSc key | ✅ | Run `bash prtsc.sh` once in macOS (without sudo). PrtSc then copies a selected area to the clipboard |
 | Bluetooth | ✅ | From Intel AX210 with IntelBluetoothFirmware.kext + BlueToolFixup Kext |
 | Battery | ✅ | SMCBatteryManager Kext |
 | Shutdown/Reboot | ✅ |   |
@@ -65,9 +67,8 @@ _Information available only for possible references. I do not recommend followin
 
 | Item | Status | Notes |
 | --- | --- | --- |
-| HDMI A/V out | ❓ | Connects directly to the dGPU, so it needs the NullMoth driver. Untested yet |
+| HDMI A/V out | ❓ | Work but unstable |
 | NVMe SKHynix | ❌ | Disable it because it causes panic on macOS |
-| Brightness slider | ❌ | Use the Fn brightness keys instead |
 | iServices | ❌ | Not work on my PC, you can try it yourself|
 | AppleTV+ DRM | ❓ | Untested yet |
 

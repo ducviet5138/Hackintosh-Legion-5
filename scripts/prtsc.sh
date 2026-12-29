@@ -1,6 +1,6 @@
 #!/bin/bash
 # Makes PrtSc act like Control+Shift+Command+4: select an area, copied to the clipboard.
-# Run in macOS Terminal WITHOUT sudo: bash prtsc.sh
+# Run in macOS Terminal WITHOUT sudo: bash scripts/prtsc.sh
 [ "$(id -u)" != 0 ] || { echo "STOP: run it without sudo. Nothing was changed."; exit 1; }
 echo "Press PrtSc once now (you have 15 seconds)."
 KEY=

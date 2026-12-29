@@ -1,12 +1,12 @@
 <p align="center">
- <img width="129px" src="img/logo.png" alt="HackLegion logo" align="center" />
+ <img width="129px" src="imgs/logo.png" alt="HackLegion logo" align="center" />
 </p>
 <h2 align="center">MacOS on Lenovo Legion 5-15ACH6 - Ryzen 5600H &amp; GeForce RTX 3050 🇻🇳</h2>
 <p align="center"><i>Thank you <a href="https://github.com/kalkmann/Legion-5600H-Hackintosh">kalkmann</a> for mentioning my work in your repository.</i></p>
 
 
 <p align="center"><img src="https://img.shields.io/badge/Bios-HHCN37WW-blue?logo=lenovo&amp;logoColor=%23fff" alt="" />&nbsp;<img src="https://img.shields.io/badge/Opencore-1.0.8-black" alt="" />&nbsp;<img src="https://img.shields.io/badge/MacOS-Sequoia%2015.5-green?logo=apple&amp;logoColor=%23fff" alt="" /></p>
-<p align="center"><img src="img/photo.jpg" alt="macOS Sequoia 15.5 running on the Legion 5" /></p>
+<p align="center"><img src="imgs/photo.jpg" alt="macOS Sequoia 15.5 running on the Legion 5" /></p>
 
 ## Considerations
 
@@ -58,7 +58,7 @@ _Information available only for possible references. I do not recommend followin
 | Battery mode (dGPU off) | ⚠️ | Experimental. Copy `EFI` and `scripts` to the EFI partition, and put the same PlatformInfo values in `Config.plist` and `config.plist.battery`. Run `sudo bash scripts/gpu-off.sh` once and restart to power the RTX 3050 off. `scripts/gpu-on.sh` brings it back. No external display while it is off |
 | Brightness keys | ✅ | Fn keys work through SSDT-BRKEY. The macOS slider does not work |
 | Volume keys | ✅ | Fn keys work through VoodooPS2Controller |
-| PrtSc key | ✅ | Run `bash prtsc.sh` once in macOS (without sudo). PrtSc then copies a selected area to the clipboard |
+| PrtSc key | ✅ | Run `bash scripts/prtsc.sh` once in macOS (without sudo). PrtSc then copies a selected area to the clipboard |
 | Bluetooth | ✅ | From Intel AX210 with IntelBluetoothFirmware.kext + BlueToolFixup Kext |
 | Battery | ✅ | SMCBatteryManager Kext |
 | Shutdown/Reboot | ✅ |   |

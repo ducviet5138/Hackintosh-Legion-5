@@ -55,6 +55,7 @@ _Information available only for possible references. I do not recommend followin
 | Intel WIFI | ✅ | ForbiddenItlwm Kext on Sequoia, AirportItlwm Kext on Sonoma |
 | dGPU | ⚠️ | GeForce RTX 3050 with the [NullMoth driver](https://github.com/nullmoth/nvidia-macos-driver) (macOS 15.5+, installed separately). The external display can be laggy |
 | USB-C display out | ✅ | Runs on the dGPU, so it needs the NullMoth driver. Connect the display before booting |
+| Battery mode (dGPU off) | ⚠️ | Experimental. Copy `EFI` and `scripts` to the EFI partition, and put the same PlatformInfo values in `Config.plist` and `config.plist.battery`. Run `sudo bash scripts/gpu-off.sh` once and restart to power the RTX 3050 off. `scripts/gpu-on.sh` brings it back. No external display while it is off |
 | Brightness keys | ✅ | Fn keys work through SSDT-BRKEY. The macOS slider does not work |
 | Volume keys | ✅ | Fn keys work through VoodooPS2Controller |
 | PrtSc key | ✅ | Run `bash prtsc.sh` once in macOS (without sudo). PrtSc then copies a selected area to the clipboard |
@@ -118,6 +119,7 @@ Done with [SSDTTime](https://github.com/corpnewt/SSDTTime) in Windows 11
 | [SSDT-USBX](https://github.com/corpnewt/SSDTTime) | Enables USB Power Management |
 | [SSDT-XOSI](https://github.com/corpnewt/SSDTTime) | Spoof macOS to Windows for some ACPI features |
 | SSDT-BRKEY | Makes the Fn brightness keys set the panel brightness (needs the `_Q11`/`_Q12` renames in the config) |
+| SSDT-GPU-OFF | Powers the RTX 3050 off, and handles sleep and wake. Only used by `config.plist.battery` |
 | SSDT-NVME-OFF | Disable unsupportted NVMe SSD |
 
 ## Credits

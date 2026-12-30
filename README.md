@@ -53,9 +53,8 @@ _Information available only for possible references. I do not recommend followin
 | Trackpad | ✅ | VoodooI2C |
 | Ethernet | ✅ | RealtekRTL8111 Kext |
 | Intel WIFI | ✅ | ForbiddenItlwm Kext on Sequoia, AirportItlwm Kext on Sonoma |
-| dGPU | ⚠️ | GeForce RTX 3050 with the [NullMoth driver](https://github.com/nullmoth/nvidia-macos-driver) (macOS 15.5+, installed separately). The external display can be laggy |
+| dGPU | ⚠️ | GeForce RTX 3050 with the [NullMoth driver](https://github.com/nullmoth/nvidia-macos-driver) (macOS 15.5+, installed separately). The external display can be laggy. `nvrtd3res` (power the card off when idle) is experimental and untested |
 | USB-C display out | ✅ | Runs on the dGPU, so it needs the NullMoth driver. Connect the display before booting |
-| Battery mode (dGPU off) | ⚠️ | Experimental. Copy `EFI` and `scripts` to the EFI partition, and put the same PlatformInfo values in `Config.plist` and `config.plist.battery`. Run `sudo bash scripts/gpu-off.sh` once and restart to power the RTX 3050 off. `scripts/gpu-on.sh` brings it back. No external display while it is off |
 | Brightness keys | ✅ | Fn keys work through SSDT-BRKEY. The macOS slider does not work |
 | Volume keys | ✅ | Fn keys work through VoodooPS2Controller |
 | PrtSc key | ✅ | Run `bash scripts/prtsc.sh` once in macOS (without sudo). PrtSc then copies a selected area to the clipboard |
@@ -87,7 +86,7 @@ _Information available only for possible references. I do not recommend followin
 | [ForbiddenItlwm.kext](https://github.com/retropineaple/ForbiddenItlwm) | Adds Intel WIFI support on Sequoia (0.8.0-alpha.2) |
 | [itlwm.kext](https://github.com/OpenIntelWireless/itlwm) | Alternative Intel WIFI kext, disabled by default. Needs the [HeliPort](https://github.com/OpenIntelWireless/HeliPort) app |
 | [AMFIPass.kext](https://github.com/dortania/OpenCore-Legacy-Patcher) | Required by the NullMoth NVIDIA driver |
-| [AMDRyzenCPUPowerManagement.kext](https://github.com/trulyspinach/SMCAMDProcessor) | Power management and monitoring of AMD processors |
+| [AMDRyzenCPUPowerManagement.kext & SMCAMDProcessor.kext](https://github.com/DrogaBox/ryzenstatus-utils) | CPU power saving at idle (`-amdcppcactive`) and temperature readings. From RyzenStatus 1.98.0, always update both together. `-amdpnopchk` lets RyzenStatus change CPU power settings, but also lets any other program do so without a password: remove it from `boot-args` if you do not want that |
 | [AppleALC.kext](https://github.com/acidanthera/AppleALC) | Native macOS HD audio for not officially supported codecs |
 | [AppleMCEReporterDisabler.kext](https://files.amd-osx.com/AppleMCEReporterDisabler.kext.zip) | Disables AppleIntelMCEReporter which causes panics on AMD CPUs |
 | [BlueToolFixup.kext](https://github.com/acidanthera/BrcmPatchRAM) | Patches Bluetooth stack to allow non-Apple Bluetooth |
@@ -100,7 +99,7 @@ _Information available only for possible references. I do not recommend followin
 | [NVMeFix.kext](https://github.com/acidanthera/NVMeFix) | Improve compatibility with non-Apple SSDs |
 | [RealtekRTL8111.kext](https://github.com/Mieze/RTL8111_driver_for_OS_X) | Open source driver for the Realtek RTL8111/8168 family |
 | [RestrictEvents.kext](https://github.com/acidanthera/RestrictEvents) | Blocking unwanted processes causing compatibility issues on different hardware and unlocking the support for certain features restricted to other hardware |
-| [SMCProcessorAMD.kext](https://github.com/Lorys89/SMCProcessorAMD) | VirtualSMC plugin for AMD processors (View temperature) |
+| [SMCProcessorAMD.kext](https://github.com/Lorys89/SMCProcessorAMD) | VirtualSMC plugin for AMD processors (View temperature). Disabled, replaced by SMCAMDProcessor |
 | [SMCBatteryManager.kext](https://github.com/acidanthera/VirtualSMC) | Enables battery readings |
 | [USBMap](https://github.com/corpnewt/USBMap "USBMap") | Python script for mapping USB ports in macOS and creating a custom injector kext |
 | [VirtualSMC.kext](https://github.com/acidanthera/VirtualSMC) | Advanced Apple SMC emulator in the kernel |
@@ -119,7 +118,7 @@ Done with [SSDTTime](https://github.com/corpnewt/SSDTTime) in Windows 11
 | [SSDT-USBX](https://github.com/corpnewt/SSDTTime) | Enables USB Power Management |
 | [SSDT-XOSI](https://github.com/corpnewt/SSDTTime) | Spoof macOS to Windows for some ACPI features |
 | SSDT-BRKEY | Makes the Fn brightness keys set the panel brightness (needs the `_Q11`/`_Q12` renames in the config) |
-| SSDT-GPU-OFF | Powers the RTX 3050 off, and handles sleep and wake. Only used by `config.plist.battery` |
+| SSDT-GPRW | Stops USB devices from waking macOS (needs the `GPRW` rename in the config). Wake it with the lid or the power button |
 | SSDT-NVME-OFF | Disable unsupportted NVMe SSD |
 
 ## Credits

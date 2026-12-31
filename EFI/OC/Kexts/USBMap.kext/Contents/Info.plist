@@ -97,6 +97,8 @@
 						</data>
 					</dict>
 				</dict>
+				<key>UsbHostControllerDisableWakeSources</key>
+				<true/>
 			</dict>
 			<key>model</key>
 			<string>MacBookPro16,3</string>
@@ -167,9 +169,29 @@
 						</data>
 					</dict>
 				</dict>
+				<key>UsbHostControllerDisableWakeSources</key>
+				<true/>
 			</dict>
 			<key>model</key>
 			<string>MacBookPro16,3</string>
+		</dict>
+		<key>Razer-Receiver-NoWake</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.apple.driver.AppleUSBHostMergeProperties</string>
+			<key>IOClass</key>
+			<string>AppleUSBHostMergeProperties</string>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>idVendor</key>
+			<integer>5426</integer>
+			<key>idProduct</key>
+			<integer>131</integer>
+			<key>IOProviderMergeProperties</key>
+			<dict>
+				<key>kUSBRemoteWakeOverride</key>
+				<false/>
+			</dict>
 		</dict>
 	</dict>
 	<key>OSBundleRequired</key>

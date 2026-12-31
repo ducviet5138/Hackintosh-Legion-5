@@ -53,7 +53,7 @@ _Information available only for possible references. I do not recommend followin
 | Trackpad | ✅ | VoodooI2C |
 | Ethernet | ✅ | RealtekRTL8111 Kext |
 | Intel WIFI | ✅ | ForbiddenItlwm Kext on Sequoia, AirportItlwm Kext on Sonoma |
-| dGPU | ⚠️ | GeForce RTX 3050 with the [NullMoth driver](https://github.com/nullmoth/nvidia-macos-driver) (macOS 15.5+, installed separately). The external display can be laggy. `nvrtd3res` (power the card off when idle) is experimental and untested |
+| dGPU | ⚠️ | GeForce RTX 3050 with the [NullMoth driver](https://github.com/nullmoth/nvidia-macos-driver) (macOS 15.5+, installed separately). The external display can be laggy |
 | USB-C display out | ✅ | Runs on the dGPU, so it needs the NullMoth driver. Connect the display before booting |
 | Brightness keys | ✅ | Fn keys work through SSDT-BRKEY. The macOS slider does not work |
 | Volume keys | ✅ | Fn keys work through VoodooPS2Controller |
@@ -61,7 +61,7 @@ _Information available only for possible references. I do not recommend followin
 | Bluetooth | ✅ | From Intel AX210 with IntelBluetoothFirmware.kext + BlueToolFixup Kext |
 | Battery | ✅ | SMCBatteryManager Kext |
 | Shutdown/Reboot | ✅ |   |
-| Sleep/Wake | ✅ | By using ForgedInvariant|
+| Sleep/Wake | ✅ | By using ForgedInvariant. Unplug a 2.4 GHz mouse receiver before closing the lid on battery: a Razer one woke macOS every 20 seconds and drained the battery overnight |
 
 ## What's not Working
 
@@ -118,7 +118,7 @@ Done with [SSDTTime](https://github.com/corpnewt/SSDTTime) in Windows 11
 | [SSDT-USBX](https://github.com/corpnewt/SSDTTime) | Enables USB Power Management |
 | [SSDT-XOSI](https://github.com/corpnewt/SSDTTime) | Spoof macOS to Windows for some ACPI features |
 | SSDT-BRKEY | Makes the Fn brightness keys set the panel brightness (needs the `_Q11`/`_Q12` renames in the config) |
-| SSDT-GPRW | Stops USB devices from waking macOS (needs the `GPRW` rename in the config). Wake it with the lid or the power button |
+| SSDT-GPRW | Turns off the firmware wake signals of USB and PCIe devices in macOS (needs the `GPRW` rename in the config). Wake it with the lid or the power button |
 | SSDT-NVME-OFF | Disable unsupportted NVMe SSD |
 
 ## Credits

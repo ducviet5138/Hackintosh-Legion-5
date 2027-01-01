@@ -54,6 +54,7 @@ _Information available only for possible references. I do not recommend followin
 | Trackpad | ✅ | VoodooI2C |
 | Ethernet | ✅ | RealtekRTL8111 Kext |
 | Intel WIFI | ✅ | ForbiddenItlwm Kext on Sequoia, AirportItlwm Kext on Sonoma |
+| AirDrop | ✅ | With ForbiddenItlwm 0.8.0-alpha.2 on macOS Sequoia 15.8.5 |
 | dGPU | ⚠️ | GeForce RTX 3050 with the [NullMoth driver](https://github.com/nullmoth/nvidia-macos-driver) (macOS 15.5+, installed separately). The external display can be laggy |
 | USB-C display out | ✅ | Runs on the dGPU, so it needs the NullMoth driver. Connect the display before booting |
 | Brightness keys | ✅ | Fn keys work through SSDT-BRKEY. The macOS slider does not work |

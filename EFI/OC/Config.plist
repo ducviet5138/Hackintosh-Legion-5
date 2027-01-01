@@ -631,7 +631,7 @@
 				<key>BundlePath</key>
 				<string>NootedRed.kext</string>
 				<key>Comment</key>
-				<string>V0.8.10 | NootedRed.kext</string>
+				<string>V0.9.0 | NootedRed.kext (steve12311 fork)</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -2326,6 +2326,8 @@
 				<integer>1</integer>
 				<key>revcpuname</key>
 				<string>AMD Ryzen 5 5600H</string>
+				<key>revpatch</key>
+				<string>sbvmm,cpuname</string>
 				<key>rtc-blacklist</key>
 				<data>
 				</data>
@@ -2347,7 +2349,7 @@
 				Rg==
 				</data>
 				<key>boot-args</key>
-				<string>keepsyms=1 debug=0x100 nvfb=1 nvaccel=1 nvfbheads=4 -nvkmsnosmooth amfi_get_out_of_my_way=0x1 amfi=0x80 ipc_control_port_options=0 nvrmtgp=1 nvrmgps=1 nvrmnvpcf=1 -amdcppcactive -amdpnopchk</string>
+				<string>keepsyms=1 debug=0x100 nvfb=1 nvaccel=1 nvfbheads=4 -nvkmsnosmooth amfi_get_out_of_my_way=0x1 amfi=0x80 ipc_control_port_options=0 nvrmtgp=1 nvrmgps=1 nvrmnvpcf=1 -amdcppcactive -amdpnopchk -NRedDisplayFix -NRedVideoFix</string>
 				<key>csr-active-config</key>
 				<data>
 				QwoAAA==
@@ -2366,6 +2368,7 @@
 			<array>
 				<string>revcpu</string>
 				<string>revcpuname</string>
+				<string>revpatch</string>
 				<string>rtc-blacklist</string>
 			</array>
 			<key>7C436110-AB2A-4BBB-A880-FE41995C9F82</key>

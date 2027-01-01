@@ -95,10 +95,10 @@ _Information available only for possible references. I do not recommend followin
 | [IntelBTPatcher.kext](https://github.com/OpenIntelWireless/IntelBluetoothFirmware) | Intel Bluetooth Kernel Extensions for macOS |
 | [IntelBluetoothFirmware.kext](https://github.com/OpenIntelWireless/IntelBluetoothFirmware) | Intel Bluetooth Kernel Extensions for macOS |
 | [GUX-RyzenXHCIFix](https://github.com/RattletraPM/GUX-RyzenXHCIFix) | A fork of GenericUSBXHCI aimed at analyzing and fixing the USB3 |
-| [NootedRed.kext](https://github.com/ChefKissInc/NootedRed) | Lilu plugin for AMD Vega iGPUs |
+| [NootedRed.kext](https://github.com/steve12311/NootedRed) | Lilu plugin for AMD Vega iGPUs. This is steve12311's modified 0.9.0 build of [ChefKiss's NootedRed](https://git.chefkiss.dev/AppleHax/NootedRed), under the [Thou Shalt Not Profit License 1.5](https://github.com/steve12311/NootedRed/blob/master/LICENSE). Needs `-NRedDisplayFix -NRedVideoFix` in boot-args |
 | [NVMeFix.kext](https://github.com/acidanthera/NVMeFix) | Improve compatibility with non-Apple SSDs |
 | [RealtekRTL8111.kext](https://github.com/Mieze/RTL8111_driver_for_OS_X) | Open source driver for the Realtek RTL8111/8168 family |
-| [RestrictEvents.kext](https://github.com/acidanthera/RestrictEvents) | Blocking unwanted processes causing compatibility issues on different hardware and unlocking the support for certain features restricted to other hardware |
+| [RestrictEvents.kext](https://github.com/acidanthera/RestrictEvents) | Blocking unwanted processes causing compatibility issues on different hardware and unlocking the support for certain features restricted to other hardware. `revpatch=sbvmm,cpuname` lets macOS updates show up with this T2 SMBIOS |
 | [SMCProcessorAMD.kext](https://github.com/Lorys89/SMCProcessorAMD) | VirtualSMC plugin for AMD processors (View temperature). Disabled, replaced by SMCAMDProcessor |
 | [SMCBatteryManager.kext](https://github.com/acidanthera/VirtualSMC) | Enables battery readings |
 | [USBMap](https://github.com/corpnewt/USBMap "USBMap") | Python script for mapping USB ports in macOS and creating a custom injector kext |

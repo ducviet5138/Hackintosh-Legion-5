@@ -2326,8 +2326,6 @@
 				<integer>1</integer>
 				<key>revcpuname</key>
 				<string>AMD Ryzen 5 5600H</string>
-				<key>revpatch</key>
-				<string>sbvmm,cpuname</string>
 				<key>rtc-blacklist</key>
 				<data>
 				</data>
@@ -2368,7 +2366,6 @@
 			<array>
 				<string>revcpu</string>
 				<string>revcpuname</string>
-				<string>revpatch</string>
 				<string>rtc-blacklist</string>
 			</array>
 			<key>7C436110-AB2A-4BBB-A880-FE41995C9F82</key>
